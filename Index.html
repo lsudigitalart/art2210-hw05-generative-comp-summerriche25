@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Generative Dots (Slower)</title>
+    <style>
+        body {
+            margin: 0;
+            background: white;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="art"></canvas>
+
+<script>
+// Setup
+const canvas = document.getElementById("art");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Move drawing to center
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+
+    // Rotate very slowly
+    let time = Date.now() * 0.00005;  // << slower rotation
+    ctx.rotate(time);
+
+    // Draw many pink dots
+    for (let i = 0; i < 300; i++) {
+        let angle = Math.random() * Math.PI * 2;
+        let radius = Math.random() * 250;
+
+        let x = Math.cos(angle) * radius;
+        let y = Math.sin(angle) * radius;
+
+        ctx.fillStyle = "hotpink";
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Reset transform
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
